@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейсы Саната Кыдырши</title>
+<meta name="claude:search" content="Страница кейсов фронтенд-инженера: пять работ в финтех-компании за 2025–2026 годы. По каждой работе описаны задача, что сделано, результат в цифрах, способ замера и что пошло не так. Читается сверху вниз, сверху есть навигация по кейсам. Портфолио, приложение к резюме, case studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@600;700&display=swap">
+<style>
+/* Раскладка: одна колонка для чтения; у каждого кейса слева узкая метка с номером и периодом, справа содержание */
+:root {
+  --paper: #F3F5F7;
+  --surface: #FFFFFF;
+  --ink: #16233A;
+  --muted: #5B6677;
+  --line: #D5DBE3;
+  --accent: #1F3A5F;
+  --figure: #0B6E6A;
+  --font-display: "Onest", "Segoe UI", Arial, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161F;
+    --surface: #18212E;
+    --ink: #E6EBF2;
+    --muted: #9AA7B8;
+    --line: #2B3747;
+    --accent: #9DBCE6;
+    --figure: #5FD0C4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161F;
+  --surface: #18212E;
+  --ink: #E6EBF2;
+  --muted: #9AA7B8;
+  --line: #2B3747;
+  --accent: #9DBCE6;
+  --figure: #5FD0C4;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-radius: 3px; }
+.page { max-width: 980px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 56px; }
+
+.masthead { padding-top: 56px; display: flex; flex-direction: column; gap: 18px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; color: var(--accent); text-wrap: balance; }
+.role { font-weight: 600; font-size: 19px; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 19px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
+
+.context { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.context div { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.context dt { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.context dd { font-size: 16px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+.case { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 28px; border-top: 2px solid var(--accent); padding-top: 26px; scroll-margin-top: 16px; }
+.rail { display: flex; flex-direction: column; gap: 6px; }
+.rail .number { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.rail .period { font-size: 15px; color: var(--muted); }
+.body { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.case h2 { font-family: var(--font-display); font-size: clamp(24px, 3.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.product { color: var(--muted); font-size: 16px; }
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.figure strong { font-family: var(--font-display); font-size: 28px; line-height: 1.1; color: var(--figure); }
+.figure span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+
+.rows { display: flex; flex-direction: column; gap: 18px; }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
+.row h3 { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 4px; }
+.row .text { display: flex; flex-direction: column; gap: 10px; max-width: 66ch; }
+.row ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.row li { padding-left: 18px; position: relative; }
+.row li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 2px; background: var(--figure); }
+.honest { background: var(--surface); border-left: 3px solid var(--figure); border-radius: 0 10px 10px 0; padding: 14px 18px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; color: var(--muted); background: var(--surface); }
+
+.footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 15px; max-width: 70ch; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .page { padding: 0 16px 56px; gap: 44px; }
+  .masthead { padding-top: 36px; }
+  .context { grid-template-columns: 1fr; }
+  .case { grid-template-columns: 1fr; gap: 14px; }
+  .rail { flex-direction: row; gap: 12px; align-items: baseline; }
+  .figures { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <h1>Санат Кыдырша</h1>
+    <p class="role">Senior Frontend Engineer · Vue.js, Nuxt, TypeScript · fintech</p>
+    <p class="lede">Пять работ в Mycar Digital за 2025–2026 годы. По каждой: какая была задача, что я сделал, чем измерил результат и что пошло не так.</p>
+    <p class="links">
+      <a href="https://linkedin.com/in/kydyrsha">linkedin.com/in/kydyrsha</a>
+      <a href="https://github.com/kydyrsha">github.com/kydyrsha</a>
+      <a href="en/">English version</a>
+    </p>
+  </header>
+
+  <dl class="context">
+    <div><dt>Компания</dt><dd>Fintech экосистемы mycar.kz: автокредиты от 14 банков и МФО, CRM для автосалонов, кабинет и приложение клиента</dd></div>
+    <div><dt>Роль</dt><dd>Веду фронтенд 6 продуктов вместе с продуктом, дизайном, QA, бэкендом и DevOps: от архитектуры до мониторинга</dd></div>
+    <div><dt>Стек</dt><dd>Vue 3, Nuxt 4, TypeScript, Pinia, GraphQL; Go и PostgreSQL в сервисе документов</dd></div>
+  </dl>
+
+  <nav class="toc" aria-label="Кейсы">
+    <a href="#crm">CRM для автосалонов</a>
+    <a href="#cabinet">Кабинет клиента</a>
+    <a href="#design-system">Дизайн-система</a>
+    <a href="#documents">Сервис документов</a>
+    <a href="#how-i-work">Как я работаю</a>
+  </nav>
+
+  <section class="case" id="crm">
+    <div class="rail"><span class="number">Кейс 1</span><span class="period">июль – октябрь 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Переписал CRM с нуля и перевёл салоны без простоя</h2>
+        <p class="product">CRM — рабочий инструмент менеджеров в автосалонах: заявка на автокредит и решения 14 банков и МФО</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>14 партнёров</strong><span>банки и МФО собраны в один реестр</span></div>
+        <div class="figure"><strong>≈25 тысяч</strong><span>открытий экранов в день, переход без простоя</span></div>
+        <div class="figure"><strong>в 2,4 раза</strong><span>быстрее первый вход с планшета: 9,5 → 3,9 с</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Задача</h3><div class="text"><p>Старая CRM стояла на Nuxt 2 и Vue 2, которые больше не получают обновлений безопасности. Главный экран на медленной сети открывался 19 секунд. Задачи от продукта на переписывание не было: это моя инициатива.</p></div></div>
+        <div class="row"><h3>Что сделал</h3><div class="text"><ul>
+          <li>Переписал на Nuxt 4, Vue 3 и строгий TypeScript: 16 страниц, 72 компонента, 26 тысяч строк.</li>
+          <li>Собрал интеграции 14 банков и МФО в один реестр. Раньше условия по каждому были разбросаны по коду.</li>
+          <li>Переключил салоны сменой адреса. Старая версия оставалась рядом для отката.</li>
+          <li>Сократил загружаемый JavaScript с 5,5 до 0,6 МБ, выкатку правки с 4:40 до 2:00.</li>
+        </ul></div></div>
+        <div class="row"><h3>Как измерял</h3><div class="text"><p>Старая и новая версии на боевых адресах, один аккаунт, общий бэкенд. Профиль планшета: задержка 150 мс, 1,6 Мбит/с, процессор в 4 раза медленнее. Медиана пяти прогонов.</p></div></div>
+        <div class="row"><h3>Границы результата</h3><div class="text"><p class="honest">Цифры относятся к первому входу с пустым кэшем. Повторный вход быстрее не стал: там время определяет запрос списка к бэкенду. На компьютере, откуда приходит около 70 % открытий, список открывается за 1,8 с вместо 3,1.</p></div></div>
+        <div class="row"><h3>Что пошло не так</h3><div class="text"><p>В первый день после запуска я нашёл по логам сбой сохранения части заявок и исправил его за день, до обращений из салонов. Автотестов на момент запуска не было. Страховкой были строгие типы, линтер, ручная проверка по матрице сценариев и готовый откат.</p></div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>Vue 3</span><span>TypeScript</span><span>Pinia</span><span>GitLab CI/CD</span><span>Docker</span><span>Grafana</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="cabinet">
+    <div class="rail"><span class="number">Кейс 2</span><span class="period">октябрь – декабрь 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Перенёс личный кабинет клиента на новую платформу и переключил клиентов без простоя</h2>
+        <p class="product">Кабинет клиента в приложении и в браузере, около 3 000 открытий в день</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>7 из 8</strong><span>экранов открываются на 22–40 % быстрее</span></div>
+        <div class="figure"><strong>−51 %</strong><span>мобильного трафика на первом входе</span></div>
+        <div class="figure"><strong>−50 %</strong><span>работы процессора телефона</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Задача</h3><div class="text"><p>Кабинет работал на стеке без обновлений безопасности. В нём четыре продукта: автокредит, страхование, товарный кредит и B2B.</p></div></div>
+        <div class="row"><h3>Что сделал</h3><div class="text"><ul>
+          <li>Перенёс 46 маршрутов четырёх продуктов на Nuxt 4 и TypeScript.</li>
+          <li>Собрал все экраны по новому макету, добавил тёмную тему.</li>
+          <li>Покрыл логику тестами: 44 файла, 184 теста.</li>
+          <li>Переключил клиентов одной правкой маршрута. Старый кабинет оставил для отката.</li>
+        </ul></div></div>
+        <div class="row"><h3>Как измерял</h3><div class="text"><p>Старый и новый кабинет на проде в одном прогоне, одна учётная запись, профиль телефона, медиана пяти прогонов. Шум измерил отдельно: прогонами одной версии против себя.</p></div></div>
+        <div class="row"><h3>Память серверов</h3><div class="text"><p>Старый кабинет терял память: за месяц его серверы вырастали с 0,6 до 1,9 ГБ, примерно по 40 МБ в сутки. Новый держится ровно, около 170 МБ на те же два сервера, то есть в 11 раз меньше.</p><p class="honest">Старый кабинет пока работает как запасной вариант для отката. Память в кластере освободится, когда его отключат.</p></div></div>
+        <div class="row"><h3>Что пошло не так</h3><div class="text">
+          <p>Утром в день переключения замер показал, что список открывается так же, как в старом кабинете, а выписка на 0,3 с медленнее. Сборка раздробила код на десятки мелких файлов, и по HTTP/1.1 они стояли в очереди.</p>
+          <p>В тот же день я укрупнил файлы сборки и с цифрами попросил DevOps включить HTTP/2. Его включили на всех фронтах компании. Экран выписки: 2,9 → 1,6 с.</p>
+          <p class="honest">Один показатель стал хуже: самый крупный блок списка появляется на 1,1 с позже. В старом кабинете он рисовался раньше, чем приходили данные.</p>
+        </div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>TypeScript</span><span>Pinia</span><span>GraphQL</span><span>Vitest</span><span>HTTP/2</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="design-system">
+    <div class="rail"><span class="number">Кейс 3</span><span class="period">сентябрь – ноябрь 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Создал десктопную линейку компонентов дизайн-системы</h2>
+        <p class="product">Общий UI-кит компании, на котором собраны все фронтенд-продукты</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>23 из 31</strong><span>десктопного компонента кита написал я</span></div>
+        <div class="figure"><strong>258</strong><span>использований в 7 продуктах</span></div>
+        <div class="figure"><strong>4 → 1</strong><span>UI-библиотека в админке</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Задача</h3><div class="text"><p>Кит был мобильным. Админка и CRM собирали таблицы, фильтры и модальные окна каждая по-своему, в админке жили четыре сторонние библиотеки.</p></div></div>
+        <div class="row"><h3>Что сделал</h3><div class="text"><ul>
+          <li>За сентябрь написал 18 компонентов: модальные окна, выпадающие списки, фильтры, пагинация, поля ввода. В ноябре ещё 5.</li>
+          <li>На каждый компонент: тест, страница в Storybook, связь с макетом в Figma, ревью дизайнера.</li>
+          <li>Перевёл на них админку: 17 форм, 14 таблиц, 25 полей выбора.</li>
+        </ul></div></div>
+        <div class="row"><h3>Результат</h3><div class="text"><p>С конца октября десктопные компоненты в кит пишут и другие команды: остальные 8 из 31 добавили они.</p></div></div>
+        <div class="row"><h3>Границы результата</h3><div class="text"><p class="honest">Большая часть использований приходится на продукты, которые веду я сам. Внешнее подтверждение здесь одно: линейку продолжили другие команды.</p></div></div>
+      </div>
+      <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind CSS</span><span>Storybook</span><span>Vitest</span><span>Figma</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="documents">
+    <div class="rail"><span class="number">Кейс 4</span><span class="period">ноябрь – декабрь 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Сделал сервис, в котором сотрудники сами обновляют тексты договоров</h2>
+        <p class="product">Шаблоны согласий и заявлений банков, из которых собираются документы клиента</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>0 релизов</strong><span>нужно, чтобы изменить текст документа</span></div>
+        <div class="figure"><strong>≈30 с</strong><span>от публикации до документа клиента</span></div>
+        <div class="figure"><strong>Word</strong><span>новая версия загружается файлом .docx</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Задача</h3><div class="text"><p>Тексты согласий меняют юристы и банки-партнёры. Шаблоны лежали в коде сервиса, который собирает PDF, поэтому каждую правку текста делал разработчик через релиз.</p></div></div>
+        <div class="row"><h3>Что сделал</h3><div class="text"><ul>
+          <li>В сервисе на Go сделал хранилище версий в PostgreSQL: версии не меняются, правка создаёт следующую.</li>
+          <li>Версия проходит путь от черновика через проверку к публикации. Есть откат и журнал: кто, когда и что сделал.</li>
+          <li>В админке сделал раздел «Документы»: загрузка из Word или HTML, превью на тестовых данных, построчное сравнение с действующей версией.</li>
+          <li>Загрузка с полем клиента не из списка отклоняется: в договор не попадёт пустое место.</li>
+          <li>Сервис подхватывает опубликованную версию без перезапуска. Если база недоступна, он отдаёт версии, прочитанные последними.</li>
+        </ul></div></div>
+        <div class="row"><h3>Границы результата</h3><div class="text"><p class="honest">При загрузке из Word шрифт, выравнивание и отступы не переносятся: документ получает общий стиль, результат нужно смотреть в превью. Старый формат .doc не принимается.</p></div></div>
+      </div>
+      <div class="stack"><span>Go</span><span>PostgreSQL</span><span>REST API</span><span>Nuxt 4</span><span>Kubernetes</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="how-i-work">
+    <div class="rail"><span class="number">Кейс 5</span><span class="period">весь 2026 год</span></div>
+    <div class="body">
+      <div>
+        <h2>Как один инженер ведёт шесть продуктов</h2>
+        <p class="product">Замеры, мониторинг, безопасность и автоматизация разработки</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>6 продуктов</strong><span>в проде на одном инженере</span></div>
+        <div class="figure"><strong>0</strong><span>известных уязвимостей в зависимостях</span></div>
+        <div class="figure"><strong>2 минуты</strong><span>от правки до пользователей вместо 5</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Замеры</h3><div class="text"><p>Собрал свой стенд: первый и повторный вход, медиана пяти прогонов, две версии в одном прогоне, калибровка шума. Сравниваю прод с продом и не приписываю себе скорость бэкенда.</p></div></div>
+        <div class="row"><h3>Мониторинг</h3><div class="text"><p>В админке сделал раздел скорости CRM: медиана и 75-й перцентиль с реальных устройств по экранам, ролям и сети. Каждый день приходит сводка ошибок прода и памяти серверов. По ней я нашёл утечку памяти в собственном кэше аналитики и за день снизил её с 580 до 285 МБ.</p></div></div>
+        <div class="row"><h3>Безопасность</h3><div class="text"><p>Провёл аудит 12 проектов и довёл известные уязвимости зависимостей в шести продуктах до нуля. Проверка повторяется каждый месяц. Персональные данные клиентов не попадают в браузер сотрудников и в систему аналитики.</p></div></div>
+        <div class="row"><h3>ИИ-агенты</h3><div class="text">
+          <p>Построил на Claude Code конвейер от задачи до прода и веду на нём 6 продуктов: за 2026 год около 1 000 изменений и 489 релизов. Код пишу вместе с агентами по плану, который утверждаю сам. Перед каждым выкатом обязательны проверка типов, линтер и тесты. Изменения смотрит отдельный агент-ревьюер, который не видел моих рассуждений. Поведение проверяется в браузере по матрице сценариев.</p>
+          <p class="honest">Архитектуру, приоритеты и выкат на прод решаю я. Агенты ускоряют исполнение, ответственность за результат остаётся на мне.</p>
+        </div></div>
+      </div>
+      <div class="stack"><span>Grafana</span><span>GitLab CI/CD</span><span>Docker</span><span>Kubernetes</span><span>Claude Code</span></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Цифры взяты из замеров на проде, истории репозиториев и метрик кластера, декабрь 2026 года. Детали и условия каждого замера расскажу на собеседовании.</p>
+  </footer>
+
+</main>
+</body>
+</html>

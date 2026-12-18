@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanat Kydyrsha case studies</title>
+<meta name="claude:search" content="Case studies page of a frontend engineer: five pieces of work at a fintech company in 2025–2026. Each case gives the problem, what was done, the result in numbers, how it was measured and what went wrong. Read top to bottom, with navigation between cases at the top. Portfolio, resume supplement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@600;700&display=swap">
+<style>
+/* Раскладка: одна колонка для чтения; у каждого кейса слева узкая метка с номером и периодом, справа содержание */
+:root {
+  --paper: #F3F5F7;
+  --surface: #FFFFFF;
+  --ink: #16233A;
+  --muted: #5B6677;
+  --line: #D5DBE3;
+  --accent: #1F3A5F;
+  --figure: #0B6E6A;
+  --font-display: "Onest", "Segoe UI", Arial, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161F;
+    --surface: #18212E;
+    --ink: #E6EBF2;
+    --muted: #9AA7B8;
+    --line: #2B3747;
+    --accent: #9DBCE6;
+    --figure: #5FD0C4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161F;
+  --surface: #18212E;
+  --ink: #E6EBF2;
+  --muted: #9AA7B8;
+  --line: #2B3747;
+  --accent: #9DBCE6;
+  --figure: #5FD0C4;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-radius: 3px; }
+.page { max-width: 980px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 56px; }
+
+.masthead { padding-top: 56px; display: flex; flex-direction: column; gap: 18px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; color: var(--accent); text-wrap: balance; }
+.role { font-weight: 600; font-size: 19px; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 19px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
+
+.context { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.context div { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.context dt { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.context dd { font-size: 16px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+.case { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 28px; border-top: 2px solid var(--accent); padding-top: 26px; scroll-margin-top: 16px; }
+.rail { display: flex; flex-direction: column; gap: 6px; }
+.rail .number { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.rail .period { font-size: 15px; color: var(--muted); }
+.body { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.case h2 { font-family: var(--font-display); font-size: clamp(24px, 3.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.product { color: var(--muted); font-size: 16px; }
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.figure strong { font-family: var(--font-display); font-size: 28px; line-height: 1.1; color: var(--figure); }
+.figure span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+
+.rows { display: flex; flex-direction: column; gap: 18px; }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
+.row h3 { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 4px; }
+.row .text { display: flex; flex-direction: column; gap: 10px; max-width: 66ch; }
+.row ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.row li { padding-left: 18px; position: relative; }
+.row li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 2px; background: var(--figure); }
+.honest { background: var(--surface); border-left: 3px solid var(--figure); border-radius: 0 10px 10px 0; padding: 14px 18px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; color: var(--muted); background: var(--surface); }
+
+.footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 15px; max-width: 70ch; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .page { padding: 0 16px 56px; gap: 44px; }
+  .masthead { padding-top: 36px; }
+  .context { grid-template-columns: 1fr; }
+  .case { grid-template-columns: 1fr; gap: 14px; }
+  .rail { flex-direction: row; gap: 12px; align-items: baseline; }
+  .figures { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <h1>Sanat Kydyrsha</h1>
+    <p class="role">Senior Frontend Engineer · Vue.js, Nuxt, TypeScript · fintech</p>
+    <p class="lede">Five pieces of work at Mycar Digital, 2025–2026. For each one: what the problem was, what I did, how I measured the result and what went wrong.</p>
+    <p class="links">
+      <a href="https://linkedin.com/in/kydyrsha">linkedin.com/in/kydyrsha</a>
+      <a href="https://github.com/kydyrsha">github.com/kydyrsha</a>
+      <a href="../">Русская версия</a>
+    </p>
+  </header>
+
+  <dl class="context">
+    <div><dt>Company</dt><dd>Fintech arm of mycar.kz: auto loans from 14 banks and microfinance lenders, CRM for car dealerships, customer portal and app</dd></div>
+    <div><dt>Role</dt><dd>I own the frontend of 6 products, working with product, design, QA, backend and DevOps, from architecture to monitoring</dd></div>
+    <div><dt>Stack</dt><dd>Vue 3, Nuxt 4, TypeScript, Pinia, GraphQL; Go and PostgreSQL in the document service</dd></div>
+  </dl>
+
+  <nav class="toc" aria-label="Case studies">
+    <a href="#crm">Dealership CRM</a>
+    <a href="#cabinet">Customer portal</a>
+    <a href="#design-system">Design system</a>
+    <a href="#documents">Document service</a>
+    <a href="#how-i-work">How I work</a>
+  </nav>
+
+  <section class="case" id="crm">
+    <div class="rail"><span class="number">Case 1</span><span class="period">July – October 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Rewrote the CRM from scratch and moved dealerships to it with zero downtime</h2>
+        <p class="product">The CRM is the daily tool of managers in car dealerships: an auto loan application and decisions from 14 banks and microfinance lenders</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>14 lenders</strong><span>banks and microfinance lenders in one registry</span></div>
+        <div class="figure"><strong>≈25,000</strong><span>screen loads a day, switched with zero downtime</span></div>
+        <div class="figure"><strong>2.4× faster</strong><span>first load on a tablet: 9.5 → 3.9 s</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="text"><p>The old CRM ran on Nuxt 2 and Vue 2, which no longer receive security updates. On a slow network the main screen took 19 seconds to load. Product had not asked for a rewrite: it was my initiative.</p></div></div>
+        <div class="row"><h3>What I did</h3><div class="text"><ul>
+          <li>Rewrote it on Nuxt 4, Vue 3 and strict TypeScript: 16 pages, 72 components, 26,000 lines.</li>
+          <li>Brought the integrations of 14 banks and microfinance lenders into one registry. Before that, the rules for each lender were scattered across the code.</li>
+          <li>Switched the dealerships by changing the address. The old version stayed available for rollback.</li>
+          <li>Cut downloaded JavaScript from 5.5 to 0.6 MB and the time to ship a fix from 4:40 to 2:00.</li>
+        </ul></div></div>
+        <div class="row"><h3>How I measured</h3><div class="text"><p>Old and new versions on their production addresses, the same account, a shared backend. Tablet profile: 150 ms latency, 1.6 Mbit/s, CPU slowed 4×. Median of five runs.</p></div></div>
+        <div class="row"><h3>Limits of the result</h3><div class="text"><p class="honest">The numbers are for a first load with an empty cache. Repeat loads did not get faster: there the time is set by the list request to the backend. On desktop, where about 70% of loads come from, the list opens in 1.8 s instead of 3.1.</p></div></div>
+        <div class="row"><h3>What went wrong</h3><div class="text"><p>On the first day after launch I found in the logs that some applications were failing to save, and fixed it within a day, before any dealership reported it. There were no automated tests at launch. The safety net was strict types, the linter, manual checks against a scenario matrix and a ready rollback.</p></div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>Vue 3</span><span>TypeScript</span><span>Pinia</span><span>GitLab CI/CD</span><span>Docker</span><span>Grafana</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="cabinet">
+    <div class="rail"><span class="number">Case 2</span><span class="period">October – December 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Migrated the customer portal to a new platform and switched customers with zero downtime</h2>
+        <p class="product">The customer portal in the app and in the browser, about 3,000 loads a day</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>7 of 8</strong><span>screens load 22–40% faster</span></div>
+        <div class="figure"><strong>−51%</strong><span>mobile data on first load</span></div>
+        <div class="figure"><strong>−50%</strong><span>phone CPU work</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="text"><p>The portal ran on a stack without security updates. It holds four products: auto loans, insurance, consumer loans and B2B.</p></div></div>
+        <div class="row"><h3>What I did</h3><div class="text"><ul>
+          <li>Migrated 46 routes of four products to Nuxt 4 and TypeScript.</li>
+          <li>Rebuilt every screen to a new design and added a dark theme.</li>
+          <li>Covered the logic with tests: 44 files, 184 tests.</li>
+          <li>Switched customers with a single route change. The old portal stayed available for rollback.</li>
+        </ul></div></div>
+        <div class="row"><h3>How I measured</h3><div class="text"><p>Old and new portal in production in the same run, one account, phone profile, median of five runs. I measured noise separately, by running one version against itself.</p></div></div>
+        <div class="row"><h3>Server memory</h3><div class="text"><p>The old portal leaked memory: over a month its servers grew from 0.6 to 1.9 GB, about 40 MB a day. The new one stays flat at about 170 MB on the same two servers, 11× less.</p><p class="honest">The old portal is still running as a fallback for rollback. The memory in the cluster will be freed when it is switched off.</p></div></div>
+        <div class="row"><h3>What went wrong</h3><div class="text">
+          <p>On the morning of the switch a measurement showed the list loading no faster than in the old portal, and the statement screen 0.3 s slower. The build had split the code into dozens of small files, and over HTTP/1.1 they queued for a connection.</p>
+          <p>The same day I merged the build into larger files and took the numbers to DevOps with a request to enable HTTP/2. It was enabled on all of the company’s frontends. Statement screen: 2.9 → 1.6 s.</p>
+          <p class="honest">One metric got worse: the largest block of the list appears 1.1 s later. In the old portal it was drawn before the data arrived.</p>
+        </div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>TypeScript</span><span>Pinia</span><span>GraphQL</span><span>Vitest</span><span>HTTP/2</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="design-system">
+    <div class="rail"><span class="number">Case 3</span><span class="period">September – November 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Built the desktop line of the design system</h2>
+        <p class="product">The company’s shared UI kit that every frontend product is built on</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>23 of 31</strong><span>desktop components of the kit are mine</span></div>
+        <div class="figure"><strong>258</strong><span>usages across 7 products</span></div>
+        <div class="figure"><strong>4 → 1</strong><span>UI library in the admin panel</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="text"><p>The kit was mobile-only. The admin panel and the CRM each built tables, filters and modals their own way, and the admin panel carried four third-party libraries.</p></div></div>
+        <div class="row"><h3>What I did</h3><div class="text"><ul>
+          <li>Wrote 18 components in September: modals, dropdowns, filters, pagination, input fields. Five more in November.</li>
+          <li>Each component has a test, a Storybook page, a link to the Figma design and a designer’s review.</li>
+          <li>Moved the admin panel onto them: 17 forms, 14 tables, 25 select fields.</li>
+        </ul></div></div>
+        <div class="row"><h3>Result</h3><div class="text"><p>Since late October other teams have been adding desktop components to the kit too: the remaining 8 of 31 are theirs.</p></div></div>
+        <div class="row"><h3>Limits of the result</h3><div class="text"><p class="honest">Most of the usages are in products I run myself. The one piece of outside evidence is that other teams continued the line.</p></div></div>
+      </div>
+      <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind CSS</span><span>Storybook</span><span>Vitest</span><span>Figma</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="documents">
+    <div class="rail"><span class="number">Case 4</span><span class="period">November – December 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Built a service that lets staff update contract texts themselves</h2>
+        <p class="product">Templates of bank consent and application forms that customer documents are generated from</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>0 releases</strong><span>needed to change a document’s text</span></div>
+        <div class="figure"><strong>≈30 s</strong><span>from publishing to the customer’s document</span></div>
+        <div class="figure"><strong>Word</strong><span>a new version is uploaded as a .docx file</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="text"><p>Consent texts are changed by lawyers and partner banks. The templates lived in the code of the service that generates PDFs, so every text change went through a developer and a release.</p></div></div>
+        <div class="row"><h3>What I did</h3><div class="text"><ul>
+          <li>Added a version store on PostgreSQL to the Go service: versions are immutable, an edit creates the next one.</li>
+          <li>A version goes from draft through review to publication. There is rollback and a log of who did what and when.</li>
+          <li>Built a Documents section in the admin panel: upload from Word or HTML, a preview on test data, a line-by-line diff against the live version.</li>
+          <li>An upload with a customer field that is not on the allowed list is rejected, so a contract cannot end up with a blank.</li>
+          <li>The service picks up a published version without a restart. If the database is unavailable, it keeps serving the versions it read last.</li>
+        </ul></div></div>
+        <div class="row"><h3>Limits of the result</h3><div class="text"><p class="honest">On upload from Word the font, alignment and indents are not carried over: the document gets a common style, and the result has to be checked in the preview. The old .doc format is not accepted.</p></div></div>
+      </div>
+      <div class="stack"><span>Go</span><span>PostgreSQL</span><span>REST API</span><span>Nuxt 4</span><span>Kubernetes</span></div>
+    </div>
+  </section>
+
+  <section class="case" id="how-i-work">
+    <div class="rail"><span class="number">Case 5</span><span class="period">all of 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>How one engineer runs six products</h2>
+        <p class="product">Measurement, monitoring, security and development automation</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>6 products</strong><span>in production on one engineer</span></div>
+        <div class="figure"><strong>0</strong><span>known dependency vulnerabilities</span></div>
+        <div class="figure"><strong>2 minutes</strong><span>from a fix to users, instead of 5</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Measurement</h3><div class="text"><p>I built my own rig: first and repeat load, median of five runs, two versions in one run, noise calibration. I compare production with production and do not take credit for backend speed.</p></div></div>
+        <div class="row"><h3>Monitoring</h3><div class="text"><p>I built a CRM speed section in the admin panel: median and 75th percentile from real devices by screen, role and network. A digest of production errors and server memory arrives every day. Through it I found a memory leak in my own analytics cache and cut it from 580 to 285 MB within a day.</p></div></div>
+        <div class="row"><h3>Security</h3><div class="text"><p>I audited 12 projects and brought known dependency vulnerabilities in six products down to zero. The check repeats every month. Customers’ personal data does not reach staff browsers or the analytics system.</p></div></div>
+        <div class="row"><h3>AI agents</h3><div class="text">
+          <p>I built a task-to-production pipeline on Claude Code and run 6 products on it: about 1,000 changes and 489 releases in 2026. I write code together with agents, following a plan I approve myself. Type checking, the linter and tests are mandatory before every deployment. Changes are reviewed by a separate agent that has not seen my reasoning. Behaviour is checked in the browser against a scenario matrix.</p>
+          <p class="honest">Architecture, priorities and production releases are my decisions. Agents speed up execution; responsibility for the result stays with me.</p>
+        </div></div>
+      </div>
+      <div class="stack"><span>Grafana</span><span>GitLab CI/CD</span><span>Docker</span><span>Kubernetes</span><span>Claude Code</span></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>The numbers come from production measurements, repository history and cluster metrics, December 2026. I am glad to walk through the details and conditions of each measurement in an interview.</p>
+  </footer>
+
+</main>
+</body>
+</html>
