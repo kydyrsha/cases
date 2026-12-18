@@ -153,11 +153,11 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
         <div class="figure"><strong>2.4× faster</strong><span>first load on a tablet: 9.5 → 3.9 s</span></div>
       </div>
       <div class="rows">
-        <div class="row"><h3>Problem</h3><div class="text"><p>The old CRM ran on Nuxt 2 and Vue 2, which no longer receive security updates. On a slow network the main screen took 19 seconds to load. Product had not asked for a rewrite: it was my initiative.</p></div></div>
+        <div class="row"><h3>Problem</h3><div class="text"><p>The old CRM ran on outdated Nuxt 2 and Vue 2. On a slow network the main screen took 19 seconds to load. Product had not asked for a rewrite: it was my initiative.</p></div></div>
         <div class="row"><h3>What I did</h3><div class="text"><ul>
           <li>Rewrote it on Nuxt 4, Vue 3 and strict TypeScript: 16 pages, 72 components, 26,000 lines.</li>
           <li>Brought the integrations of 14 banks and microfinance lenders into one registry. Before that, the rules for each lender were scattered across the code.</li>
-          <li>Switched the dealerships by changing the address. The old version stayed available for rollback.</li>
+          <li>Switched the dealerships by changing the address, with a rollback plan ready.</li>
           <li>Cut downloaded JavaScript from 5.5 to 0.6 MB and the time to ship a fix from 4:40 to 2:00.</li>
         </ul></div></div>
         <div class="row"><h3>How I measured</h3><div class="text"><p>Old and new versions on their production addresses, the same account, a shared backend. Tablet profile: 150 ms latency, 1.6 Mbit/s, CPU slowed 4×. Median of five runs.</p></div></div>
@@ -181,15 +181,15 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
         <div class="figure"><strong>−50%</strong><span>phone CPU work</span></div>
       </div>
       <div class="rows">
-        <div class="row"><h3>Problem</h3><div class="text"><p>The portal ran on a stack without security updates. It holds four products: auto loans, insurance, consumer loans and B2B.</p></div></div>
+        <div class="row"><h3>Problem</h3><div class="text"><p>The portal ran on an outdated stack. It holds four products: auto loans, insurance, consumer loans and B2B.</p></div></div>
         <div class="row"><h3>What I did</h3><div class="text"><ul>
           <li>Migrated 46 routes of four products to Nuxt 4 and TypeScript.</li>
           <li>Rebuilt every screen to a new design and added a dark theme.</li>
           <li>Covered the logic with tests: 44 files, 184 tests.</li>
-          <li>Switched customers with a single route change. The old portal stayed available for rollback.</li>
+          <li>Switched customers with a single route change, with a rollback plan ready.</li>
         </ul></div></div>
         <div class="row"><h3>How I measured</h3><div class="text"><p>Old and new portal in production in the same run, one account, phone profile, median of five runs. I measured noise separately, by running one version against itself.</p></div></div>
-        <div class="row"><h3>Server memory</h3><div class="text"><p>The old portal leaked memory: over a month its servers grew from 0.6 to 1.9 GB, about 40 MB a day. The new one stays flat at about 170 MB on the same two servers, 11× less.</p><p class="honest">The old portal is still running as a fallback for rollback. The memory in the cluster will be freed when it is switched off.</p></div></div>
+        <div class="row"><h3>Server memory</h3><div class="text"><p>The old portal leaked memory: over a month its servers grew from 0.6 to 1.9 GB, about 40 MB a day. The new one stays flat at about 170 MB on the same two servers, 11× less.</p></div></div>
         <div class="row"><h3>What went wrong</h3><div class="text">
           <p>On the morning of the switch a measurement showed the list loading no faster than in the old portal, and the statement screen 0.3 s slower. The build had split the code into dozens of small files, and over HTTP/1.1 they queued for a connection.</p>
           <p>The same day I merged the build into larger files and took the numbers to DevOps with a request to enable HTTP/2. It was enabled on all of the company’s frontends. Statement screen: 2.9 → 1.6 s.</p>
@@ -262,13 +262,13 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
       </div>
       <div class="figures">
         <div class="figure"><strong>6 products</strong><span>in production on one engineer</span></div>
-        <div class="figure"><strong>0</strong><span>known dependency vulnerabilities</span></div>
+        <div class="figure"><strong>0</strong><span>known dependency vulnerabilities as of 15 Dec 2026</span></div>
         <div class="figure"><strong>2 minutes</strong><span>from a fix to users, instead of 5</span></div>
       </div>
       <div class="rows">
         <div class="row"><h3>Measurement</h3><div class="text"><p>I built my own rig: first and repeat load, median of five runs, two versions in one run, noise calibration. I compare production with production and do not take credit for backend speed.</p></div></div>
-        <div class="row"><h3>Monitoring</h3><div class="text"><p>I built a CRM speed section in the admin panel: median and 75th percentile from real devices by screen, role and network. A digest of production errors and server memory arrives every day. Through it I found a memory leak in my own analytics cache and cut it from 580 to 285 MB within a day.</p></div></div>
-        <div class="row"><h3>Security</h3><div class="text"><p>I audited 12 projects and brought known dependency vulnerabilities in six products down to zero. The check repeats every month. Customers’ personal data does not reach staff browsers or the analytics system.</p></div></div>
+        <div class="row"><h3>Monitoring</h3><div class="text"><p>I built a CRM speed section in the admin panel: median and 75th percentile from real devices by screen, role and network. A digest of production errors and server memory arrives every day. Through it I found a memory leak in my own analytics cache and cut it from 580 to 260 MB within a day.</p></div></div>
+        <div class="row"><h3>Security</h3><div class="text"><p>I audited 12 projects and brought known dependency vulnerabilities in seven products down to zero. The check repeats every month. Customers’ personal data does not reach staff browsers or the analytics system.</p></div></div>
         <div class="row"><h3>AI agents</h3><div class="text">
           <p>I built a task-to-production pipeline on Claude Code and run 6 products on it: about 1,000 changes and 489 releases in 2026. I write code together with agents, following a plan I approve myself. Type checking, the linter and tests are mandatory before every deployment. Changes are reviewed by a separate agent that has not seen my reasoning. Behaviour is checked in the browser against a scenario matrix.</p>
           <p class="honest">Architecture, priorities and production releases are my decisions. Agents speed up execution; responsibility for the result stays with me.</p>
