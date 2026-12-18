@@ -2,7 +2,7 @@
 
 Senior Frontend Engineer — TypeScript, Vue / Nuxt, React.
 
-Five case studies from fintech products I built in 2025–2026. Each one gives the numbers and how they were measured.
+Six case studies from fintech products I built in 2025–2026. Each one gives the numbers and how they were measured.
 
 **Read online**
 
@@ -14,8 +14,9 @@ Five case studies from fintech products I built in 2025–2026. Each one gives t
 1. **Dealership CRM** — rewrote it from scratch and moved dealerships to it with zero downtime.
 2. **Customer portal** — migrated it to a new platform and switched customers with zero downtime.
 3. **Design system** — built the desktop line of the company UI kit.
-4. **Document service** — a service that lets staff update contract texts themselves.
-5. **How I work** — how one engineer runs six products with an AI-agent pipeline.
+4. **Products in the mobile app** — two lending products built from scratch, 52 screens in WebView for iOS and Android.
+5. **Document service** — a service that lets staff update contract texts themselves.
+6. **How I work** — how one engineer runs six products with an AI-agent pipeline.
 
 ## About the numbers
 

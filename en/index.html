@@ -118,7 +118,7 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   <header class="masthead">
     <h1>Sanat Kydyrsha</h1>
     <p class="role">Senior Frontend Engineer · Vue.js, Nuxt, TypeScript · fintech</p>
-    <p class="lede">Five pieces of work at Mycar Digital, 2025–2026. For each one: what the problem was, what I did, how I measured the result and what went wrong.</p>
+    <p class="lede">Six pieces of work at Mycar Digital, 2025–2026. For each one: what the problem was, what I did, how I measured the result and what went wrong.</p>
     <p class="links">
       <a href="https://linkedin.com/in/kydyrsha">linkedin.com/in/kydyrsha</a>
       <a href="https://github.com/kydyrsha">github.com/kydyrsha</a>
@@ -129,13 +129,14 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   <dl class="context">
     <div><dt>Company</dt><dd>Fintech arm of mycar.kz: auto loans from 14 banks and microfinance lenders, CRM for car dealerships, customer portal and app</dd></div>
     <div><dt>Role</dt><dd>I own the frontend of 6 products, working with product, design, QA, backend and DevOps, from architecture to monitoring</dd></div>
-    <div><dt>Stack</dt><dd>Vue 3, Nuxt 4, TypeScript, Pinia, GraphQL; Go and PostgreSQL in the document service</dd></div>
+    <div><dt>Stack</dt><dd>Vue 3, Nuxt 4 (Composition API), TypeScript, Pinia, GraphQL; migrated from Nuxt 2, class components and Vuex; Go and PostgreSQL in the document service</dd></div>
   </dl>
 
   <nav class="toc" aria-label="Case studies">
     <a href="#crm">Dealership CRM</a>
     <a href="#cabinet">Customer portal</a>
     <a href="#design-system">Design system</a>
+    <a href="#app-products">Products in the app</a>
     <a href="#documents">Document service</a>
     <a href="#how-i-work">How I work</a>
   </nav>
@@ -226,8 +227,37 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
     </div>
   </section>
 
+  <section class="case" id="app-products">
+    <div class="rail"><span class="number">Case 4</span><span class="period">April – December 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>Built two lending products for the mobile app from scratch</h2>
+        <p class="product">Auto-loan pre-approval and buying a car from a private seller on credit: the customer completes the journey without a manager</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>52 screens</strong><span>in two products, in Russian and Kazakh</span></div>
+        <div class="figure"><strong>20 steps</strong><span>from national ID to choosing a bank offer in pre-approval</span></div>
+        <div class="figure"><strong>iOS and Android</strong><span>one codebase in WebView, plus browser versions since December</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="text"><p>Auto loans were arranged by a manager at the dealership. The company needed two products inside the mobile app where the customer goes through the journey alone: loan pre-approval, and a deal between private individuals that has a second party, the seller.</p></div></div>
+        <div class="row"><h3>What I did</h3><div class="text"><ul>
+          <li>Pre-approval: data from the government registry, biometrics, upload of an ID and a bank statement, a calculator, polling of banks, choosing an offer, signing by QR code.</li>
+          <li>Private deal: two journeys over one application. The buyer fills in a form and gets a decision; the seller enters by a link, confirms the data and signs. It includes photo capture of the car and reworking the application on the bank’s remarks.</li>
+          <li>The screen is derived from the application status through a single “status → screen” map. The customer can close the app and return to the same step.</li>
+          <li>A bridge to the native app: authorization, opening and closing windows, the status-bar area, system notifications. One transport for iOS and Android; I carried this approach over to the other WebView products.</li>
+          <li>Device features: capturing documents and the car with the camera, reading a QR code from a frame.</li>
+          <li>In December both products got browser versions: a desktop layout and sign-in without the app.</li>
+        </ul></div></div>
+        <div class="row"><h3>Result</h3><div class="text"><p>Both products run in production, and version 1.0 of each shipped in December. Both were written from the first commit: 95% and 96% of the commits in them are mine.</p></div></div>
+        <div class="row"><h3>Limits of the result</h3><div class="text"><p class="honest">I have no usage numbers: how many customers reached a bank decision is known to product, not to me. These two products have no automated tests: the safety net is strict types and manual checks against a scenario matrix. Part of the bridge behaviour is visible only in the app on a device and cannot be checked in a browser.</p></div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>TypeScript</span><span>Pinia</span><span>WebView</span><span>iOS</span><span>Android</span><span>i18n</span></div>
+    </div>
+  </section>
+
   <section class="case" id="documents">
-    <div class="rail"><span class="number">Case 4</span><span class="period">November – December 2026</span></div>
+    <div class="rail"><span class="number">Case 5</span><span class="period">November – December 2026</span></div>
     <div class="body">
       <div>
         <h2>Built a service that lets staff update contract texts themselves</h2>
@@ -254,7 +284,7 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   </section>
 
   <section class="case" id="how-i-work">
-    <div class="rail"><span class="number">Case 5</span><span class="period">all of 2026</span></div>
+    <div class="rail"><span class="number">Case 6</span><span class="period">all of 2026</span></div>
     <div class="body">
       <div>
         <h2>How one engineer runs six products</h2>

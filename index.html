@@ -118,7 +118,7 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   <header class="masthead">
     <h1>Санат Кыдырша</h1>
     <p class="role">Senior Frontend Engineer · Vue.js, Nuxt, TypeScript · fintech</p>
-    <p class="lede">Пять работ в Mycar Digital за 2025–2026 годы. По каждой: какая была задача, что я сделал, чем измерил результат и что пошло не так.</p>
+    <p class="lede">Шесть работ в Mycar Digital за 2025–2026 годы. По каждой: какая была задача, что я сделал, чем измерил результат и что пошло не так.</p>
     <p class="links">
       <a href="https://linkedin.com/in/kydyrsha">linkedin.com/in/kydyrsha</a>
       <a href="https://github.com/kydyrsha">github.com/kydyrsha</a>
@@ -129,13 +129,14 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   <dl class="context">
     <div><dt>Компания</dt><dd>Fintech экосистемы mycar.kz: автокредиты от 14 банков и МФО, CRM для автосалонов, кабинет и приложение клиента</dd></div>
     <div><dt>Роль</dt><dd>Веду фронтенд 6 продуктов вместе с продуктом, дизайном, QA, бэкендом и DevOps: от архитектуры до мониторинга</dd></div>
-    <div><dt>Стек</dt><dd>Vue 3, Nuxt 4, TypeScript, Pinia, GraphQL; Go и PostgreSQL в сервисе документов</dd></div>
+    <div><dt>Стек</dt><dd>Vue 3, Nuxt 4 (Composition API), TypeScript, Pinia, GraphQL; миграция с Nuxt 2, class-компонентов и Vuex; Go и PostgreSQL в сервисе документов</dd></div>
   </dl>
 
   <nav class="toc" aria-label="Кейсы">
     <a href="#crm">CRM для автосалонов</a>
     <a href="#cabinet">Кабинет клиента</a>
     <a href="#design-system">Дизайн-система</a>
+    <a href="#app-products">Продукты в приложении</a>
     <a href="#documents">Сервис документов</a>
     <a href="#how-i-work">Как я работаю</a>
   </nav>
@@ -226,8 +227,37 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
     </div>
   </section>
 
+  <section class="case" id="app-products">
+    <div class="rail"><span class="number">Кейс 4</span><span class="period">апрель – декабрь 2026</span></div>
+    <div class="body">
+      <div>
+        <h2>С нуля построил два кредитных продукта в мобильном приложении</h2>
+        <p class="product">Предодобрение автокредита и покупка авто у частного продавца в кредит: клиент проходит путь сам, без менеджера</p>
+      </div>
+      <div class="figures">
+        <div class="figure"><strong>52 экрана</strong><span>в двух продуктах, на русском и казахском</span></div>
+        <div class="figure"><strong>20 шагов</strong><span>от ИИН до выбора предложения банка в предодобрении</span></div>
+        <div class="figure"><strong>iOS и Android</strong><span>один код в WebView, с декабря ещё и версии для браузера</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Задача</h3><div class="text"><p>Автокредит оформлял менеджер в салоне. Компании нужны были два продукта внутри мобильного приложения, где клиент проходит путь сам: предодобрение кредита и сделка между частными лицами, в которой есть вторая сторона — продавец.</p></div></div>
+        <div class="row"><h3>Что сделал</h3><div class="text"><ul>
+          <li>Предодобрение: данные из государственной базы, биометрия, загрузка удостоверения и выписки, калькулятор, опрос банков, выбор предложения, подписание по QR.</li>
+          <li>Сделка между частными лицами: два пути по одной заявке. Покупатель заполняет анкету и получает решение, продавец входит по ссылке, подтверждает данные и подписывает. Есть фотофиксация автомобиля и доработка заявки по замечаниям банка.</li>
+          <li>Экран определяется статусом заявки: одна карта «статус → экран». Клиент может закрыть приложение и вернуться на тот же шаг.</li>
+          <li>Мост с нативным приложением: авторизация, открытие и закрытие окон, зона статус-бара, системные уведомления. Один транспорт для iOS и Android; этот подход я перенёс в остальные WebView-продукты.</li>
+          <li>Работа с устройством: съёмка документов и автомобиля камерой, чтение QR-кода с кадра.</li>
+          <li>В декабре оба продукта получили версии для браузера: десктопная вёрстка и вход без приложения.</li>
+        </ul></div></div>
+        <div class="row"><h3>Результат</h3><div class="text"><p>Оба продукта работают в проде, в декабре вышли версии 1.0. Оба написаны с первого коммита: 95 % и 96 % коммитов в них мои.</p></div></div>
+        <div class="row"><h3>Границы результата</h3><div class="text"><p class="honest">Цифр использования у меня нет: сколько клиентов дошли до решения банка, знает продукт, а не я. Автотестов в этих двух продуктах нет: страховка — строгие типы и ручная проверка по матрице сценариев. Часть поведения моста видна только в приложении на устройстве, в браузере её не проверить.</p></div></div>
+      </div>
+      <div class="stack"><span>Nuxt 4</span><span>TypeScript</span><span>Pinia</span><span>WebView</span><span>iOS</span><span>Android</span><span>i18n</span></div>
+    </div>
+  </section>
+
   <section class="case" id="documents">
-    <div class="rail"><span class="number">Кейс 4</span><span class="period">ноябрь – декабрь 2026</span></div>
+    <div class="rail"><span class="number">Кейс 5</span><span class="period">ноябрь – декабрь 2026</span></div>
     <div class="body">
       <div>
         <h2>Сделал сервис, в котором сотрудники сами обновляют тексты договоров</h2>
@@ -254,7 +284,7 @@ a:focus-visible { outline: 2px solid var(--figure); outline-offset: 3px; border-
   </section>
 
   <section class="case" id="how-i-work">
-    <div class="rail"><span class="number">Кейс 5</span><span class="period">весь 2026 год</span></div>
+    <div class="rail"><span class="number">Кейс 6</span><span class="period">весь 2026 год</span></div>
     <div class="body">
       <div>
         <h2>Как один инженер ведёт шесть продуктов</h2>
